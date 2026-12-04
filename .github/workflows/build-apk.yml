@@ -31,8 +31,8 @@ jobs:
           .venv/bin/pip install buildozer cython==0.29.33
 
       - name: Build APK
-        run: |
-          export PATH="$PWD/.venv/bin:$PATH"
+        run: |export VIRTUAL_ENV="$PWD/.venv"
+export PATH="$VIRTUAL_ENV/bin:$PATH""
           buildozer -v android debug
 
       - name: Upload APK
